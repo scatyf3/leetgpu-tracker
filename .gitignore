@@ -1,0 +1,14 @@
+# 派生物: 都能从 problems/*/meta.json + *.jsonl 重建
+**/dashboard/data.db
+**/dashboard/data.db-*
+**/dashboard/.lgpu_index.json
+**/dashboard/session.json
+dashboard/web/dist/
+*.tmp
+__pycache__/
+node_modules/
+.DS_Store
+
+# LeetGPU 的题面原文 / 官方 starter: 不进仓库, clone 后 `python3 dashboard/scaffold.py --refetch` 抓回来
+problems/*/problem.html
+problems/*/starters.json

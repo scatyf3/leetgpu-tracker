@@ -1,0 +1,1127 @@
+/* ============================================================================
+   设计 token —— 照 VitePress 默认主题的中性色 + ai-infra-inferview 的品牌蓝。
+   下面 900 多行规则只认这几个旧名字(--bg/--panel/--line/--fg/--dim/--accent…),
+   所以换主题 = 只改这一块。<html data-theme> 由 index.html 首帧前落定, 见 src/theme.ts。
+   ============================================================================ */
+:root{
+  --font-sans:"Inter Variable",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,
+    "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Liberation Mono",monospace;
+  --nav-h:64px;
+
+  /* light (VitePress: bg #fff / soft #f6f6f7 / divider #e2e2e3 / text-1 #3c3c43) */
+  --bg:#ffffff; --panel:#f6f6f7; --panel2:#ebebef; --line:#e2e2e3;
+  --fg:#3c3c43; --dim:#67676c; --accent:#2563eb; --accent2:#18794e; --violet:#8b5cf6;
+  --easy:#2f9e6a; --medium:#c98a14; --hard:#d6455d; --chip:#ebebef;
+  --fam0:#14a090; --fam1:#2f9e6a; --fam15:#2b9bb5; --fam2:#3b7cf0; --fam25:#8a63d2;
+  --fam3:#c98a14; --fam35:#d9773f; --fam4:#d6455d; --idea:#b8438f;
+  --soft:rgba(142,150,170,.14); --soft-hover:rgba(142,150,170,.22);
+  --brand-soft:rgba(37,99,235,.12);
+  --shadow-1:0 1px 2px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06);
+  --shadow-2:0 3px 12px rgba(0,0,0,.07),0 1px 4px rgba(0,0,0,.07);
+  --shadow-3:0 12px 32px rgba(0,0,0,.1),0 2px 6px rgba(0,0,0,.08);
+  --scrim:rgba(0,0,0,.4);
+  color-scheme:light;
+}
+/* dark (VitePress: bg #1b1b1f / soft #202127 / divider #2e2e32 / text-1 #dfdfd6) */
+:root[data-theme="dark"]{
+  --bg:#1b1b1f; --panel:#202127; --panel2:#2a2b32; --line:#2e2e32;
+  --fg:#dfdfd6; --dim:#98989f; --accent:#3b82f6; --accent2:#3dd68c; --violet:#a78bfa;
+  --easy:#54c78b; --medium:#e2b04a; --hard:#e06c75; --chip:#2e2f36;
+  --fam0:#22b8a6; --fam1:#54c78b; --fam15:#5fbcd0; --fam2:#6ea8fe; --fam25:#b195f0;
+  --fam3:#e2b04a; --fam35:#e48f5c; --fam4:#e06c75; --idea:#e58bc0;
+  --soft:rgba(101,117,133,.16); --soft-hover:rgba(101,117,133,.26);
+  --brand-soft:rgba(59,130,246,.16);
+  --shadow-1:0 1px 2px rgba(0,0,0,.3);
+  --shadow-2:0 3px 12px rgba(0,0,0,.35);
+  --shadow-3:0 12px 32px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3);
+  --scrim:rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:14px/1.6 var(--font-sans);background:var(--bg);color:var(--fg);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  transition:background-color .25s,color .25s}
+::selection{background:var(--brand-soft)}
+
+/* ---- 顶栏: VitePress 式毛玻璃 nav ---- */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;
+  min-height:var(--nav-h);padding:10px 32px;position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line)}
+h1{font-size:16px;margin:0;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+h1 .brand{font-weight:700;background:linear-gradient(120deg,var(--accent) 30%,var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-weight:400;font-size:13px;margin-left:8px;padding-left:10px;
+  border-left:1px solid var(--line)}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.count{color:var(--dim);font-size:12.5px;font-variant-numeric:tabular-nums;margin:0 4px}
+
+button{font-family:inherit;background:var(--accent);color:#fff;border:1px solid transparent;border-radius:8px;
+  padding:6px 12px;cursor:pointer;font-size:13px;font-weight:500;line-height:1.4;
+  transition:background-color .2s,border-color .2s,color .2s,box-shadow .2s,filter .2s}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.ghost{background:var(--soft);color:var(--fg)}
+button.ghost:hover{background:var(--soft-hover);filter:none}
+.icon-btn{background:transparent;color:var(--dim);font-size:15px;padding:4px 9px}
+.icon-btn:hover{background:var(--soft);color:var(--fg);filter:none}
+
+/* 深浅色开关: VitePress 那个小拨片 */
+.theme-toggle{position:relative;flex:none;width:40px;height:22px;padding:0;border-radius:11px;
+  border:1px solid var(--line);background:var(--soft)}
+.theme-toggle:hover{border-color:var(--accent);filter:none}
+.theme-knob{position:absolute;top:1px;left:1px;width:18px;height:18px;border-radius:50%;
+  background:var(--bg);box-shadow:var(--shadow-1);display:grid;place-items:center;transition:transform .25s}
+.theme-knob i{font-style:normal;font-size:11px;line-height:1;color:var(--dim)}
+.theme-knob .moon{display:none}
+[data-theme="dark"] .theme-knob{transform:translateX(18px)}
+[data-theme="dark"] .theme-knob .sun{display:none}
+[data-theme="dark"] .theme-knob .moon{display:block}
+
+/* ---- grouped rows: cluster by data structure, one row per problem ---- */
+main{padding:28px 32px 72px;overflow:auto}
+
+.empty-hint{color:var(--dim)}
+
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.easy{background:var(--easy)}.dot.medium{background:var(--medium)}
+.dot.hard{background:var(--hard)}.dot.none{background:var(--dim)}
+
+.groupby{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.gb-btn{background:transparent;color:var(--dim);border:0;border-radius:0;padding:5px 10px;
+  font-size:12px}
+.gb-btn:hover{background:var(--panel2);filter:none}
+.gb-btn.on{background:var(--brand-soft);color:var(--accent);font-weight:600}
+
+/* ---- detail overlay ---- */
+.overlay{position:fixed;inset:0;background:var(--scrim);display:flex;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  align-items:center;justify-content:center;padding:24px;z-index:10}
+.overlay.hidden{display:none}
+/* 详情浮层比别的浮层高一档: 在 trick 文档里点题号时它盖在文档上面,
+   Esc 退回文档而不是把文档也一起关掉(顺序见 app.js 的 Escape 分支)。 */
+#overlay{z-index:11}
+
+/* 正文里的题号 —— 看着像链接但不是 <a href>, 点击走 app.js 的代理 */
+.pid{color:var(--accent);cursor:pointer;white-space:nowrap;
+  border-bottom:1px dashed color-mix(in srgb,var(--accent) 55%,transparent)}
+.pid:hover{background:color-mix(in srgb,var(--accent) 16%,transparent);border-radius:3px}
+.detail{background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-3);
+  width:min(1200px,96vw);height:min(860px,92vh);display:flex;flex-direction:column;
+  overflow:hidden}
+.detail.doc{width:min(840px,94vw);height:min(740px,90vh)}
+.detail-head{display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px;border-bottom:1px solid var(--line)}
+.pill{background:var(--accent);color:#fff;border-radius:6px;padding:2px 8px;
+  font-size:12px;font-weight:600}
+.d-title{font-weight:600;margin-left:8px}
+/* 自定义题的出处 / 原题链接(meta.json 的 source / url) */
+.d-src{margin-left:8px;font-size:12px;color:var(--dim)}
+a.d-src[href]{color:var(--accent)}
+#close{background:transparent;color:var(--dim);font-size:16px;padding:4px 8px}
+
+.tags-editor{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;
+  padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.tf{display:flex;flex-direction:column;gap:4px}
+.tf-label{font-size:11px;color:var(--dim)}
+.tf.sel{gap:3px;font-size:11px;color:var(--dim)}
+.tags-editor select{background:var(--panel2);color:var(--fg);
+  border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:13px}
+.msg{color:var(--accent2);font-size:12px;align-self:center}
+
+.chipfield{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:200px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 6px}
+.chipfield:focus-within{border-color:var(--accent)}
+.ce-chip{display:inline-flex;align-items:center;gap:3px;font-size:12px;
+  border-radius:6px;padding:2px 3px 2px 8px;background:var(--chip);color:var(--fg)}
+.ce-chip.paradigms{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.ce-chip.techniques{background:color-mix(in srgb,var(--accent2) 16%,transparent);color:var(--accent2)}
+.ce-x{border:0;background:transparent;color:inherit;cursor:pointer;font-size:14px;
+  line-height:1;padding:0 3px;opacity:.55}
+.ce-x:hover{opacity:1}
+.ce-input{border:0;outline:none;background:transparent;color:var(--fg);
+  font-size:13px;min-width:64px;flex:1;padding:2px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0;min-width:0}
+.code-pane{border-right:1px solid var(--line)}
+.tabs{display:flex;gap:2px;padding:8px 10px 0;overflow-x:auto;background:var(--panel)}
+.tab{padding:5px 10px;font-size:12px;border-radius:6px 6px 0 0;cursor:pointer;
+  color:var(--dim);background:transparent;white-space:nowrap}
+.tab.active{background:var(--panel2);color:var(--fg)}
+/* tab 条 + 右侧编辑工具栏同一行 */
+.sol-head{display:flex;align-items:flex-end;gap:10px;background:var(--panel);padding-right:12px}
+.sol-head .tabs{flex:1;min-width:0}
+.sol-tools{display:flex;gap:8px;align-items:center;padding-bottom:6px;white-space:nowrap}
+.tab-new{color:var(--accent);opacity:.75}
+.tab-new:hover{opacity:1}
+.sol-new-in{border:0;outline:none;background:var(--panel2);color:var(--fg);
+  border-radius:6px 6px 0 0;padding:5px 10px;font:12px var(--font-mono);min-width:200px}
+/* 编辑态: 两层叠在一起, 字体 / 行高 / 内边距必须一模一样, 不然光标和高亮会错位 */
+#sol-edit-wrap{position:relative;flex:1;min-height:0;background:var(--panel2);overflow:hidden}
+#sol-edit-wrap.hidden{display:none}
+#sol-hl,#sol-edit{position:absolute;inset:0;margin:0;border:0;padding:14px 16px;
+  font:12.5px/1.55 var(--font-mono);font-variant-ligatures:none;letter-spacing:0;
+  tab-size:4;white-space:pre;overflow:auto;box-sizing:border-box}
+#sol-hl{pointer-events:none;color:var(--fg);overflow:hidden}
+#sol-hl code{font:inherit;white-space:pre;display:block;padding-bottom:24px}
+#sol-edit{resize:none;background:transparent;color:transparent;caret-color:var(--fg);outline:none;z-index:1}
+#sol-edit::placeholder{color:var(--dim)}
+#sol-edit::selection{background:color-mix(in srgb,var(--accent) 30%,transparent);color:transparent}
+#sol-code{margin:0;flex:1;overflow:auto;background:var(--panel2);padding:14px 16px;
+  font:12.5px/1.55 var(--font-mono);font-variant-ligatures:none;white-space:pre}
+#sol-code code{white-space:pre}
+/* ▶ 运行 的输出: 贴在代码区下面, 最多占一半高度 */
+#sol-out:not(.hidden){display:flex}
+#sol-out{flex-direction:column;max-height:45%;min-height:0;border-top:1px solid var(--line);background:var(--panel)}
+.sol-out-head{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;font-size:12px;color:var(--dim)}
+.sol-out-head button{border:0;background:transparent;color:var(--dim);cursor:pointer;padding:0 4px}
+#sol-out-status.pass{color:var(--easy)}
+#sol-out-status.fail{color:var(--hard)}
+#sol-out-text{margin:0;overflow:auto;padding:8px 16px 12px;font:12px/1.5 var(--font-mono);white-space:pre-wrap;word-break:break-all}
+#sol-out-text .err{color:var(--hard)}
+
+/* ---- ⛶ 解题模式: 详情浮层铺满, 左题面 右代码, 标签栏 / 笔记先藏起来 ---- */
+.solve-desc-pane{display:none}
+#overlay.solving{padding:0}
+#overlay.solving .detail{width:100vw;height:100vh;border-radius:0;border:0}
+#overlay.solving .tags-editor,
+#overlay.solving .d-result,
+#overlay.solving .note-pane{display:none}
+#overlay.solving .solve-desc-pane{display:flex;border-right:1px solid var(--line)}
+#overlay.solving .solve-desc-pane .lc-desc{padding:18px 24px;font-size:14px}
+#overlay.solving .code-pane{border-right:0}
+#overlay.solving #sol-edit,
+#overlay.solving #sol-hl,
+#overlay.solving #sol-code{font-size:13.5px}
+#d-solve.on{background:var(--brand-soft);color:var(--accent);border-color:var(--accent)}
+
+/* ---- LeetCode 题面 (problem.html, 原样的 HTML) ---- */
+.lc-desc{flex:1;min-height:0;overflow:auto;padding:14px 18px;background:var(--panel2);
+  font-size:13.5px;line-height:1.65}
+.lc-desc pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;overflow:auto;font:12.5px/1.5 var(--font-mono);white-space:pre-wrap}
+.lc-desc code{background:var(--bg);border-radius:4px;padding:1px 5px;
+  font:12.5px var(--font-mono)}
+.lc-desc pre code{background:none;padding:0}
+.lc-desc img{max-width:100%;border-radius:6px}
+.lc-desc ul,.lc-desc ol{padding-left:22px}
+.lc-desc strong{color:var(--fg)}
+.lc-desc a{color:var(--accent)}
+.lc-desc p{margin:.7em 0}
+.lc-desc.viz{padding:0;overflow:hidden}
+.viz-frame{display:block;width:100%;height:100%;border:0}
+
+/* ---- 💬 讨论: chat.md 渲染成气泡(题面 tab 同一个容器) ---- */
+.chat-sess{margin:0 0 14px}
+.chat-sess>summary{cursor:pointer;color:var(--dim);font-size:12px;padding:4px 0;
+  border-bottom:1px solid var(--line);margin-bottom:10px}
+.chat-key{font:11px var(--font-mono);opacity:.6;margin-left:6px}
+.chat-msg{margin:0 0 12px;max-width:92%}
+.chat-me{margin-left:auto}
+.chat-who{font-size:11px;color:var(--dim);margin:0 0 3px 2px}
+.chat-me .chat-who{text-align:right;margin-right:2px}
+.lc-desc .chat-body{flex:none;overflow:visible;cursor:auto;padding:8px 14px;border-radius:10px;
+  background:var(--bg);border:1px solid var(--line)}
+.lc-desc .chat-me .chat-body{background:color-mix(in srgb,var(--accent) 10%,var(--bg));
+  border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.chat-body>:first-child{margin-top:0}
+.chat-body>:last-child{margin-bottom:0}
+.chat-body h1,.chat-body h2,.chat-body h3{font-size:14px;margin:.9em 0 .4em}
+
+.note-head{display:flex;justify-content:space-between;align-items:center;
+  padding:8px 12px;background:var(--panel);gap:10px}
+.note-head .mono{font-family:var(--font-mono);color:var(--dim);font-size:12px}
+.note-head div{display:flex;gap:8px;align-items:center}
+.mono{font-family:var(--font-mono)}
+.hint{color:var(--dim);font-size:12px}
+.doc-pane{flex:1;min-height:0;display:flex;flex-direction:column}
+#note-edit,#doc-edit{flex:1;min-height:0;border:0;resize:none;background:var(--bg);color:var(--fg);
+  padding:14px 16px;font:13px/1.6 var(--font-mono);outline:none}
+.note-preview{flex:1;min-height:0;overflow:auto;padding:14px 20px;cursor:text}
+.note-preview:empty::before{content:"（空笔记 — 双击这里开始写）";color:var(--dim)}
+.hidden{display:none}
+.note-preview h1,.note-preview h2,.note-preview h3{border-bottom:1px solid var(--line);
+  padding-bottom:4px}
+.note-preview code{background:var(--panel2);padding:1px 5px;border-radius:4px;
+  font-family:var(--font-mono);font-size:.92em}
+.note-preview pre{background:var(--panel2);padding:12px;border-radius:8px;overflow:auto}
+.note-preview pre code{background:none;padding:0}
+.note-preview table{border-collapse:collapse}
+.note-preview th,.note-preview td{border:1px solid var(--line);padding:4px 10px}
+/* 换成 marked 之后才会出现的三种结构(手写渲染器压根不认): 嵌套列表、分隔线、任务框 */
+.note-preview ul,.note-preview ol{padding-left:1.6em;margin:.35em 0}
+.note-preview li>ul,.note-preview li>ol{margin:.2em 0}      /* 嵌套层不要再撑开一行 */
+.note-preview li>p{margin:.25em 0}                          /* 松散列表: 别拉成段落间距 */
+.note-preview hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.note-preview input[type=checkbox]{margin-right:6px;vertical-align:-1px}
+.note-preview blockquote{border-left:3px solid var(--accent);margin:0;
+  padding-left:12px;color:var(--dim)}
+
+/* ---- notes overlay: 左边文件列表, 右边正文 ---- */
+.notes-detail{width:min(1100px,95vw);height:min(820px,92vh)}
+.notes-body{display:grid;grid-template-columns:250px 1fr;flex:1;min-height:0}
+.notes-side{display:flex;flex-direction:column;min-height:0;background:var(--panel);
+  border-right:1px solid var(--line)}
+.scratch-box{display:flex;flex-direction:column;gap:4px;padding:10px;
+  border-bottom:1px solid var(--line)}
+#scratch-in{background:var(--panel2);border:1px solid var(--line);border-radius:7px;
+  padding:7px 9px;color:var(--fg);font-size:13px;outline:none}
+#scratch-in:focus{border-color:var(--accent)}
+.notes-list{flex:1;min-height:0;overflow:auto;padding:6px}
+.note-item{display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:7px;
+  cursor:pointer}
+.note-item:hover{background:var(--panel2)}
+.note-item.active{background:var(--chip)}
+.ni-file{font:12px var(--font-mono);color:var(--fg)}
+.ni-head{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.note-new{margin:8px 10px 10px;flex:none}
+
+/* ---- python syntax highlight tokens ---- */
+.t-kw{color:#c678dd;font-weight:600}   /* keywords */
+.t-fn{color:#61afef}                    /* def/class names */
+.t-bi{color:#56b6c2}                    /* builtins / self */
+.t-str{color:#98c379}                   /* strings */
+.t-num{color:#d19a66}                   /* numbers */
+.t-com{color:#7f8899;font-style:italic} /* comments */
+.t-dec{color:#e5c07b}                   /* decorators */
+[data-theme="light"] .t-kw{color:#a626a4}[data-theme="light"] .t-fn{color:#4078f2}
+[data-theme="light"] .t-bi{color:#0184bc}[data-theme="light"] .t-str{color:#50a14f}
+[data-theme="light"] .t-num{color:#b76b01}[data-theme="light"] .t-com{color:#9aa0a6}
+[data-theme="light"] .t-dec{color:#986801}
+
+/* ================= 坐标系 view: 覆盖 x 深度 ================= */
+
+#grid-view{max-width:1180px;margin:0 auto}
+.gr-sec{margin-bottom:40px}
+.gr-sec-h{margin-bottom:14px}
+.gr-sec-h h2{font-size:16px;margin:0 0 5px;font-weight:650;display:flex;align-items:center;gap:9px}
+
+.gr-sec-h p{margin:0;color:var(--dim);font-size:12.5px;line-height:1.7;max-width:94ch}
+
+/* 里程碑卡片的进度条 */
+.gr-hg-bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.gr-hg-bar i{display:block;height:100%;border-radius:4px;transition:width .3s ease}
+
+/* --- the grid: tiers down, stages across --- */
+.gr-matrix{display:grid;grid-template-columns:212px repeat(4,1fr);gap:12px}
+/* 列头顶一条色带, 深浅 = 这一列的深度 —— 和格子里的进度条同一套语汇 */
+.gr-colh{display:flex;flex-direction:column;gap:3px;padding:9px 2px 6px;border-top:2px solid var(--line)}
+.gr-colh[data-s="seen"]{border-top-color:color-mix(in srgb,var(--dim) 40%,var(--line))}
+.gr-colh[data-s="1"]{border-top-color:color-mix(in srgb,var(--accent) 32%,var(--line))}
+.gr-colh[data-s="2"]{border-top-color:color-mix(in srgb,var(--accent) 66%,var(--line))}
+.gr-colh[data-s="3"]{border-top-color:var(--accent)}
+.gr-colh-t{font-weight:650;font-size:13.5px}
+
+.gr-rowh{display:flex;flex-direction:column;gap:3px;justify-content:center;
+  padding:12px 14px 12px 0;border-right:1px solid var(--line)}
+.gr-rowh-t{font-weight:650;font-size:14.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  background:transparent;border:0;padding:0;color:var(--fg);cursor:pointer;text-align:left;font-family:inherit}
+.gr-rowh-t:hover{color:var(--accent);filter:none}
+.gr-tno{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  font:600 12px/1 var(--font-mono);background:var(--chip);color:var(--dim);border:1px solid var(--line)}
+.gr-rowh-t:hover .gr-tno{border-color:var(--accent);color:var(--accent)}
+.gr-rowh-nm{display:inline-flex;align-items:baseline;gap:5px}
+.gr-jump-x{color:var(--dim);font-size:11px;transition:transform .15s}
+.gr-rowh-t:hover .gr-jump-x{color:var(--accent);transform:translateY(2px)}
+/* 层号那颗圆标占 22+9, 下面两行缩进对齐到层名, 免得挂在圆标底下 */
+.gr-rowh-n{flex-basis:100%;padding-left:31px;font:11px/1.4 var(--font-mono);color:var(--dim);font-weight:400}
+
+.gr-cell{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:13px 15px 12px;display:flex;flex-direction:column;gap:10px;min-height:102px;
+  transition:border-color .15s}
+.gr-cell:hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+.gr-cell.zero{background:color-mix(in srgb,var(--panel) 55%,transparent)}
+.gr-cell.zero .gr-frac{color:var(--dim)}
+.gr-cell.target{border-color:var(--medium);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--medium) 11%,var(--panel)),var(--panel) 62%);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--medium) 15%,transparent)}
+/* 当前该站的格子: 只描个边太轻, 挂个角标才一眼看得见 */
+.gr-now{position:absolute;top:-8px;right:12px;font:600 10px/1.6 var(--font-mono);
+  padding:0 8px;border-radius:5px;background:var(--medium);color:#1b1f27}
+.gr-cell-top{display:flex;align-items:baseline;gap:8px}
+.gr-frac{font:600 26px/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.gr-frac small{font-size:13px;font-weight:400;color:var(--dim)}
+.gr-pct{margin-left:auto;font:11.5px/1 var(--font-mono);color:var(--dim)}
+.gr-bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.gr-bar i{display:block;height:100%;border-radius:4px;transition:width .3s ease}
+.gr-cell-foot{display:flex;flex-wrap:wrap;gap:6px;min-height:20px;align-items:center}
+.gr-badge{font:600 10.5px/1.6 var(--font-mono);padding:2px 7px;border-radius:5px;
+  color:var(--medium);background:color-mix(in srgb,var(--medium) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--medium) 35%,transparent);white-space:nowrap}
+.gr-badge.met{color:var(--dim);background:transparent;border-color:var(--line)}
+
+/* shared depth ramp: S1 -> S3 gets progressively more accent */
+.s0{background:var(--chip)}
+.s1{background:color-mix(in srgb,var(--accent) 30%,var(--panel2))}
+.s2{background:color-mix(in srgb,var(--accent) 65%,var(--panel2))}
+.s3{background:var(--accent)}
+/* 「见过」不在这条蓝色梯子上 —— 它量的是覆盖不是深度, 用中性灰让蓝色仍然只讲深度 */
+.sseen{background:color-mix(in srgb,var(--dim) 55%,var(--panel2))}
+.gr-cell.seen{background:color-mix(in srgb,var(--panel) 72%,transparent)}
+.gr-cell.seen .gr-frac{font-weight:500}
+
+.gr-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.gr-key{display:inline-flex;align-items:center;gap:6px;font:11.5px/1 var(--font-mono);
+  color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:5px 9px 5px 5px}
+.gr-key i{width:13px;height:13px;border-radius:4px;display:block}
+
+/* --- 配速: 计划线 vs 实际线 --- */
+.pc-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pc-tabs{flex:none}
+
+.pc-svg{display:block;width:100%;height:auto;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px}
+.pc-grid{stroke:var(--line);stroke-width:1}
+.pc-ylbl{fill:var(--dim);font:10px var(--font-mono);text-anchor:end}
+.pc-xlbl{fill:var(--dim);font:10px var(--font-mono)}
+.pc-fill{fill:color-mix(in srgb,var(--accent) 12%,transparent)}
+.pc-plan{stroke:var(--dim);stroke-width:1.5;stroke-dasharray:5 4}
+.pc-act{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pc-base{stroke:var(--dim);stroke-width:1;stroke-dasharray:2 4;opacity:.55}
+.pc-blbl{fill:var(--dim);font:9.5px var(--font-mono)}
+.pc-today{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.pc-gap{stroke-width:3.5;stroke-linecap:round}
+.pc-gap.ahead{stroke:var(--accent2)}
+.pc-gap.behind{stroke:var(--hard)}
+.pc-dot.ahead{fill:var(--accent2)}
+.pc-dot.behind{fill:var(--hard)}
+.pc-goal{fill:var(--medium)}
+
+/* --- problems by pattern group; a chip cycles its stage --- */
+.gr-grp{margin-top:22px}
+.gr-grp.low{opacity:.55}
+.gr-grp.low:hover{opacity:1}
+.gr-grp-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding-bottom:6px;border-bottom:1px solid var(--line)}
+.gr-grp-h h3{margin:0;font-size:14px;font-weight:650}
+.gr-doc{background:transparent;border:0;padding:0;font:inherit;color:var(--fg);cursor:pointer;
+  display:inline-flex;align-items:baseline;gap:8px}
+.gr-doc:hover{color:var(--accent);filter:none}
+.gr-doc-x{font-size:11px;font-weight:400;color:var(--accent);opacity:0;transition:opacity .1s}
+.gr-doc:hover .gr-doc-x,.gr-doc:focus-visible .gr-doc-x{opacity:1}
+.gr-nm-plain{margin-right:2px}
+/* 组跨多个概念时(Arrays & Hashing), 每个概念一个小链接, 而不是整个标题一个按钮 */
+.gr-doc-multi{font:600 11px/1.6 var(--font-mono);color:var(--accent);
+  border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  border-radius:5px;padding:1px 7px;margin-left:6px;opacity:.75}
+.gr-doc-multi:hover,.gr-doc-multi:focus-visible{opacity:1;
+  background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.gr-tier{font:600 10.5px/1.6 var(--font-mono);padding:2px 7px;border-radius:5px;
+  border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.gr-tier[data-t="1"]{border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
+.gr-tier.low{border-style:dashed;color:var(--dim)}
+.gr-sub{font-size:11.5px;color:var(--dim)}
+.gr-grp-c{margin-left:auto;display:flex;align-items:center;gap:8px;
+  font:12px/1 var(--font-mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.gr-grp-c b{color:var(--fg)}
+.gr-grp-bar{display:block;width:54px;height:4px;border-radius:2px;background:var(--chip);overflow:hidden}
+.gr-grp-bar u{display:block;height:100%;background:var(--accent);border-radius:2px}
+.gr-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:5px;margin-top:8px}
+.gr-chip{display:flex;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:5px 9px 5px 5px;color:var(--fg);font-size:12.5px}
+.gr-chip:hover{background:var(--panel2);filter:none}
+.gr-chip[data-d="1"],.gr-chip[data-d="2"],.gr-chip[data-d="3"]{background:var(--panel2)}
+/* 方块里写的是原始的 L 标签, 颜色编码的是由它算出来的 S —— 两个都要看得见 */
+.gr-st{flex:none;width:26px;height:22px;border-radius:6px;display:grid;place-items:center;
+  font:600 10.5px/1 var(--font-mono)}
+.gr-st.s0{background:var(--chip);color:var(--dim)}
+.gr-st.s1{background:color-mix(in srgb,var(--accent) 30%,var(--panel2));color:var(--fg)}
+.gr-st.s2{background:color-mix(in srgb,var(--accent) 65%,var(--panel2));color:#fff}
+.gr-st.s3{background:var(--accent);color:#fff}
+.gr-id{flex:none;font:11.5px/1 var(--font-mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.gr-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim)}
+.gr-chip[data-d="1"] .gr-nm,.gr-chip[data-d="2"] .gr-nm,.gr-chip[data-d="3"] .gr-nm{color:var(--fg)}
+/* 建题进行中 / 建不出来 —— 和题单那格 (.lchip.busy/.failed) 同一套语汇 */
+.gr-chip.busy{opacity:.6;cursor:progress}
+.gr-chip.failed{border-color:var(--hard)}
+/* 组内按题单分框: 实线是 NeetCode 150(算进度), 虚线是其他题单补的题(只看不计) */
+.gr-box{border:1px solid var(--line);border-radius:10px;padding:5px 8px 8px;margin-top:8px;min-width:0}
+.gr-box .gr-chips{margin-top:4px}
+.gr-box-h{display:flex;align-items:center;gap:6px;font:600 10.5px/1.6 var(--font-mono);color:var(--dim)}
+.gr-box-h b{color:var(--accent2);font-weight:600}
+.gr-box-c{margin-left:auto;font-weight:400;font-variant-numeric:tabular-nums}
+.gr-xboxes{display:flex;flex-wrap:wrap;gap:0 8px}
+.gr-box-x{border-style:dashed;min-width:min(100%,230px)}
+/* 题卡角标: 这题还在哪些题单里(B / H / T), 悬停看全名 */
+.gr-src{flex:none;font:600 9.5px/1 var(--font-mono);color:var(--dim);letter-spacing:.5px}
+
+/* 全局轻提示: 在坐标系上建题这类动作发生在弹窗之外, 没别的地方写反馈 */
+#flash{position:fixed;left:50%;bottom:24px;z-index:50;
+  transform:translateX(-50%) translateY(8px);
+  max-width:min(560px,90vw);padding:10px 14px;border-radius:8px;font-size:13px;
+  background:var(--panel2);color:var(--fg);border:1px solid var(--line);
+  box-shadow:var(--shadow-2);
+  opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+#flash.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){#flash{transition:none}}
+
+/* 一个 chip 两个点击区: 徽章翻熟练度, 题名开详情 —— 悬停时各自给个反馈, 免得只能靠 title 猜 */
+.gr-chip:hover .gr-nm{text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--dim)}
+.gr-st:hover{outline:2px solid var(--accent2);outline-offset:1px}
+
+@media (max-width:900px){
+  .gr-matrix{grid-template-columns:1fr 1fr}
+  .gr-matrix>div:first-child,.gr-colh{display:none}
+  .gr-rowh{grid-column:1/-1;border-right:0;border-top:1px solid var(--line);padding:14px 0 4px}
+}
+@media (prefers-reduced-motion:reduce){.gr-bar i,.gr-hg-bar i{transition:none}}
+/* ---- 📋 TODO 浮层: 数据源是 notes/todo.md ---- */
+.todo-wrap{position:relative}
+.todo-n{display:inline-block;min-width:17px;margin-left:6px;padding:0 5px;border-radius:9px;
+  background:var(--accent);color:#fff;font-size:11px;line-height:17px;text-align:center}
+.todo-n.hidden{display:none}
+.todo-pop{position:absolute;right:0;top:calc(100% + 8px);width:330px;z-index:20;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  box-shadow:var(--shadow-3);padding:10px;display:flex;flex-direction:column;gap:8px}
+.todo-pop.hidden{display:none}
+.todo-head{display:flex;justify-content:space-between;align-items:center;
+  color:var(--dim);font-size:12px}
+#todo-in{background:var(--panel2);border:1px solid var(--line);border-radius:7px;
+  padding:7px 9px;color:var(--fg);font-size:13px;outline:none}
+#todo-in:focus{border-color:var(--accent)}
+.todo-list{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:1px}
+.todo-empty{color:var(--dim);font-size:12.5px;padding:8px 4px}
+.todo-item{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px}
+.todo-item:hover{background:var(--panel2)}
+.todo-item.done .todo-text{text-decoration:line-through;color:var(--dim)}
+.todo-cb{accent-color:var(--accent);cursor:pointer;flex:none;margin:0}
+.todo-item .dot.ghosted{opacity:.35}
+.todo-text{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.todo-text.openable{cursor:pointer}
+.todo-text.openable:hover{color:var(--accent)}
+.todo-x{flex:none;color:var(--dim);cursor:pointer;opacity:0;font-size:12px;padding:0 2px}
+.todo-item:hover .todo-x{opacity:1}
+.todo-x:hover{color:var(--hard)}
+/* ⏸ 暂停浮层: 复用 TODO 浮层的壳 */
+.paused-since{flex:none;color:var(--dim);font-size:11.5px}
+.paused-resume{flex:none;font-size:11.5px;padding:1px 8px;border-radius:6px;cursor:pointer;
+  background:var(--panel2);border:1px solid var(--line);color:inherit}
+.paused-resume:hover{border-color:var(--accent);color:var(--accent)}
+.todo-undo{cursor:pointer;text-decoration:underline;margin-left:4px}
+.todo-undo:hover{color:var(--accent)}
+
+/* ---- 📊 题单覆盖率 ---- */
+.lists-detail{width:min(1040px,94vw);max-height:88vh;display:flex;flex-direction:column}
+.lists-tabs{padding:0 14px;flex:none}
+.lists-body{overflow:auto;padding:10px 14px 16px}
+.lsum{margin-bottom:14px}
+.lsum-head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;font-size:14px}
+.lsum-head b{font-size:20px}
+.lnote{margin-top:6px}
+.lbar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--panel2);
+  border:1px solid var(--line)}
+.lbar i{display:block;height:100%}
+.lcats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.lcat{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:var(--panel)}
+.lcat-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.lcat-name{font-weight:600;font-size:13.5px}
+.lcat-n{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.lchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.lchip{font-size:11.5px;padding:2px 6px;border-radius:5px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel2);color:var(--dim);
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lchip em{font-style:normal;opacity:.75}
+.lchip:hover{border-color:var(--accent)}
+.lchip.busy{opacity:.6;cursor:progress}
+.lchip.failed{border-color:var(--hard)}
+.lprem{color:var(--hard);font-weight:700}
+
+/* 进度条 / 格子按熟练度着色, 复用看板上那套 --fam1..4 */
+.lbar i.f0{background:var(--fam0)}
+.lbar i.f1{background:var(--fam1)}
+.lbar i.f1_5{background:var(--fam15)}
+.lbar i.f2{background:var(--fam2)}
+.lbar i.f2_5{background:var(--fam25)}
+.lbar i.f3{background:var(--fam3)}
+.lbar i.f3_5{background:var(--fam35)}
+.lbar i.f4{background:var(--fam4)}
+.lbar i.fidea{background:var(--idea)}
+.lbar i.fnone{background:var(--dim);opacity:.55}   /* 建了但没评熟练度 */
+
+.lkeys{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:11.5px;color:var(--dim)}
+.lkey{display:inline-flex;align-items:center;gap:5px}
+.lkey i{width:9px;height:9px;border-radius:3px;flex:none}
+.lkey.f0 i{background:var(--fam0)}
+.lkey.f1 i{background:var(--fam1)} .lkey.f1_5 i{background:var(--fam15)}
+.lkey.f2 i{background:var(--fam2)} .lkey.f2_5 i{background:var(--fam25)}
+.lkey.f3 i{background:var(--fam3)} .lkey.f3_5 i{background:var(--fam35)}
+.lkey.f4 i{background:var(--fam4)}
+.lkey.fidea i{background:var(--idea)}
+.lkey.fnone i{background:var(--dim);opacity:.55}
+.lkey.f-1 i{background:transparent;border:1px dashed var(--line)}
+.lkey b{color:var(--fg);font-variant-numeric:tabular-nums}
+
+.lfam{font-style:normal;font:700 9.5px/1 var(--font-mono);padding:2px 3px;border-radius:3px;margin-right:3px}
+.lchip.f0{color:var(--fam0);border-color:color-mix(in srgb,var(--fam0) 45%,transparent)}
+.lchip.f1{color:var(--fam1);border-color:color-mix(in srgb,var(--fam1) 45%,transparent)}
+.lchip.f1_5{color:var(--fam15);border-color:color-mix(in srgb,var(--fam15) 45%,transparent)}
+.lchip.f2{color:var(--fam2);border-color:color-mix(in srgb,var(--fam2) 45%,transparent)}
+.lchip.f2_5{color:var(--fam25);border-color:color-mix(in srgb,var(--fam25) 45%,transparent)}
+.lchip.f3{color:var(--fam3);border-color:color-mix(in srgb,var(--fam3) 45%,transparent)}
+.lchip.f3_5{color:var(--fam35);border-color:color-mix(in srgb,var(--fam35) 45%,transparent)}
+.lchip.f4{color:var(--fam4);border-color:color-mix(in srgb,var(--fam4) 45%,transparent)}
+.lchip.fidea{color:var(--idea);border-color:color-mix(in srgb,var(--idea) 45%,transparent)}
+.lchip.fidea .lfam{background:color-mix(in srgb,var(--idea) 18%,transparent)}
+.lchip.f1 .lfam{background:color-mix(in srgb,var(--fam1) 18%,transparent)}
+.lchip.f1_5 .lfam{background:color-mix(in srgb,var(--fam15) 18%,transparent)}
+.lchip.f2 .lfam{background:color-mix(in srgb,var(--fam2) 18%,transparent)}
+.lchip.f2_5 .lfam{background:color-mix(in srgb,var(--fam25) 18%,transparent)}
+.lchip.f3 .lfam{background:color-mix(in srgb,var(--fam3) 20%,transparent)}
+.lchip.f3_5 .lfam{background:color-mix(in srgb,var(--fam35) 20%,transparent)}
+.lchip.f4 .lfam{background:color-mix(in srgb,var(--fam4) 20%,transparent)}
+.lchip.f0{color:var(--fg)}                          /* 建了没评 */
+.lchip.f-1{opacity:.45;border-style:dashed}         /* 还没建 */
+.lchip.f-1:hover{opacity:1}
+
+/* ---- 🧠 FSRS 复习 ---- */
+/* ⚠ .hidden{display:none} 在上面第 190 行, 是个单类选择器; 这一段在它**后面**, 同权重后来居上。
+   所以凡是自己设了 display 的、又会被 JS 加 .hidden 的元素, 必须补一条 .x.hidden 守卫,
+   否则 classList.add('hidden') 藏不住它 —— 一个 flex:1 的空盒子会把整页排版顶掉。 */
+.rv-empty.hidden, .rv-foot.hidden { display: none; }
+.review-detail{width:min(1000px,94vw);height:min(780px,90vh);display:flex;flex-direction:column}
+.rv-head-right{display:flex;align-items:center;gap:10px}
+.rv-card{flex:1;min-height:0;overflow:auto;padding:12px 18px 4px}
+.rv-empty{flex:1;display:flex;align-items:center;justify-content:center;
+  color:var(--dim);font-size:14px;text-align:center;line-height:1.9}
+.rv-ask{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:9px 12px;margin:4px 0 12px;font-size:13px;color:var(--dim)}
+.rv-ask b{color:var(--fg)}
+#rv-answer{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.rv-body{font-size:13.5px}
+.rv-body pre{margin:0;overflow:auto}
+
+.rv-foot{flex:none;display:flex;align-items:center;gap:10px;padding:12px 18px 14px;
+  border-top:1px solid var(--line);background:var(--bg)}
+.rv-reveal{font-size:14px;padding:9px 20px}
+.rv-reveal em,.rv-next em{font-style:normal;opacity:.6;font-size:11.5px;margin-left:6px}
+.rv-next{font-size:14px;padding:9px 20px}      /* 显示与否归 Vue 的 v-if 管 */
+
+.rv-defer{margin-left:auto;font-size:12.5px;padding:7px 12px}
+.rv-defer em{font-style:normal;opacity:.55;font-size:11.5px;margin-left:6px}
+.rv-defer.off{opacity:.3;pointer-events:none}        /* 已经是队尾, 挪了还是它 */
+.rv-pause{font-size:12.5px;padding:7px 12px}
+.paused-toggle input{margin:4px 0 0}
+
+.rv-rate{display:flex;gap:10px;flex-wrap:wrap}
+.rv-rate.hidden{display:none}
+.rv-btn{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:96px;
+  padding:7px 12px;border-radius:8px;background:var(--panel2);color:var(--fg);
+  border:1px solid var(--line);cursor:pointer;line-height:1.35}
+.rv-btn:hover{filter:none;border-color:currentColor}
+.rv-btn b{font-size:13px;font-weight:600}
+.rv-btn i{font-style:normal;font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+.rv-btn u{text-decoration:none;font-size:10px;opacity:.45}
+/* 方向和熟练度相反: 评分 1=Again 最差 -> 红, 4=Easy 最好 -> 绿 */
+.rv-btn[data-r="1"]{color:var(--fam4)}
+.rv-btn[data-r="2"]{color:var(--fam3)}
+.rv-btn[data-r="3"]{color:var(--fam2)}
+.rv-btn[data-r="4"]{color:var(--fam1)}
+
+/* 答案卡: 揭晓后最先看到的东西 —— 标签 + 复杂度 + 一句话思路 */
+.rv-acard{border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:8px;
+  background:var(--panel2);padding:10px 12px;margin-bottom:14px}
+.rv-acard-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.rv-tagline{font-size:12px;color:var(--dim)}
+.rv-tagline b{color:var(--fg);font-weight:600}
+.rv-cx{font:600 12px/1 var(--font-mono);color:var(--accent2);
+  background:color-mix(in srgb,var(--accent2) 14%,transparent);padding:3px 7px;border-radius:5px}
+.rv-aedit{margin-left:auto;font-size:11.5px;color:var(--dim);cursor:pointer;text-decoration:underline}
+.rv-aedit:hover{color:var(--accent)}
+.rv-idea{font-size:14px;line-height:1.75}
+.rv-idea p{margin:0 0 6px}
+.rv-idea ul,.rv-idea ol{margin:4px 0;padding-left:20px}
+.rv-idea .rv-none{color:var(--dim);font-size:13px}
+#rv-aedit-box{width:100%;min-height:120px;font:13px/1.6 var(--font-mono);resize:vertical;
+  background:var(--bg);color:var(--fg);border:1px solid var(--accent);border-radius:6px;padding:8px}
+#rv-aedit-box.hidden{display:none}
+
+/* 默写框: 揭晓前自己写一遍。纯草稿纸 —— 不存盘、不判对错、不进 FSRS */
+.rv-write{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.rv-write .rv-q-hint b{color:var(--fg);font-weight:600}
+#rv-write-box{width:100%;min-height:96px;margin-bottom:6px;font:13px/1.6 var(--font-mono);
+  resize:vertical;background:var(--bg);color:var(--fg);border:1px solid var(--line);
+  border-radius:6px;padding:8px}
+#rv-write-box:focus{outline:none;border-color:var(--accent)}
+/* 揭晓后: 你写的贴在答案卡上面。边框用 --dim 而不是 --accent2 —— 那是答案的颜色,
+   这半边只是对照物, 抢过去会看不出哪个才是正确答案 */
+.rv-mine{border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:8px;
+  background:var(--panel2);padding:10px 12px;margin-bottom:10px}
+.rv-mine pre{margin:0;overflow:auto;font:13px/1.6 var(--font-mono);color:var(--fg);
+  white-space:pre-wrap;word-break:break-word}
+
+/* 给 agent 的批注: 虚线框 + --dim, 它不是答案的一部分, 别和答案卡抢颜色 */
+.rv-cmt{margin-top:16px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px}
+.rv-cmt .rv-q-hint b{color:var(--fg);font-weight:600}
+.rv-cmt-item{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:13px;margin-bottom:6px}
+.rv-cmt-st{flex:none;font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--dim)}
+.rv-cmt-item.open .rv-cmt-st{color:var(--accent);border-color:var(--accent)}
+.rv-cmt-item.done .rv-cmt-st{color:var(--fam1);border-color:var(--fam1)}
+.rv-cmt-text{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word}
+.rv-cmt-item.done .rv-cmt-text,.rv-cmt-item.skip .rv-cmt-text{color:var(--dim)}
+.rv-cmt-x{font-size:11.5px;color:var(--dim);cursor:pointer;text-decoration:underline}
+.rv-cmt-x:hover{color:var(--fam4)}
+.rv-cmt-reply{flex-basis:100%;font-size:12.5px;color:var(--dim);white-space:pre-wrap;word-break:break-word}
+#rv-cmt-box{width:100%;min-height:64px;margin:4px 0 6px;font:13px/1.6 var(--font-mono);
+  resize:vertical;background:var(--bg);color:var(--fg);border:1px solid var(--line);
+  border-radius:6px;padding:8px}
+#rv-cmt-box:focus{outline:none;border-color:var(--accent)}
+.rv-cmt-btn{font-size:12.5px;padding:7px 12px}
+.rv-cmt-btn em{font-style:normal;opacity:.55;font-size:11.5px;margin-left:6px}
+.rv-cmt-btn b{margin-left:6px;font-size:11px;font-weight:600;padding:0 5px;border-radius:8px;
+  background:var(--accent);color:var(--bg)}
+
+/* 选择题: 揭晓前先自己挑一个, 测的是「该用哪个模板」的辨别力 */
+.rv-quiz{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.rv-quiz.hidden{display:none}
+.rv-q{margin-bottom:12px}
+.rv-q-label{font-size:12.5px;color:var(--dim);margin-bottom:6px;font-weight:600}
+.rv-opts{display:flex;flex-direction:column;gap:5px}
+.rv-opt{display:flex;align-items:flex-start;gap:8px;text-align:left;width:100%;
+  background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:7px;
+  padding:7px 10px;font-size:13px;line-height:1.5;cursor:pointer}
+.rv-opt:hover{filter:none;border-color:var(--accent)}
+.rv-opt .k{flex:none;font:600 11px/1.5 var(--font-mono);color:var(--dim);min-width:14px}
+.rv-opt.picked{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.rv-opt.picked .k{color:var(--accent)}
+/* 揭晓后 */
+.rv-opt.right{border-color:var(--fam1);background:color-mix(in srgb,var(--fam1) 14%,transparent)}
+.rv-opt.wrong{border-color:var(--fam4);background:color-mix(in srgb,var(--fam4) 12%,transparent)}
+.rv-opt.right .k::after{content:'✓';margin-left:3px;color:var(--fam1)}
+.rv-opt.wrong .k::after{content:'✗';margin-left:3px;color:var(--fam4)}
+/* 多选里该选没选的: 仍标成对的, 但虚线 + 「漏」, 和选中了的对项区分开 */
+.rv-opt.right.missed{border-style:dashed;background:transparent}
+.rv-opt.right.missed .k::after{content:'✓漏'}
+.rv-opt.done{cursor:default}
+.rv-opt.done:hover{border-color:var(--line)}
+.rv-opt.right.done:hover{border-color:var(--fam1)}
+.rv-opt.wrong.done:hover{border-color:var(--fam4)}
+.rv-q-hint{font-size:11.5px;color:var(--dim);opacity:.75}
+.rv-mode{flex:none}
+.rv-mode .gb-btn{padding:3px 8px;font-size:11.5px}
+/* 牌组切换比模式切换重一档: 那个只换顺序, 这个换的是**内容** */
+.rv-deck{flex:none}
+.rv-deck .gb-btn{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;
+  font-size:12px;font-weight:600}
+.rv-deck-n{font-style:normal;font-size:10.5px;line-height:1;padding:2px 5px;border-radius:8px;
+  background:var(--panel2);color:var(--dim)}
+.rv-deck .gb-btn.on .rv-deck-n{background:var(--accent);color:#fff}
+.rv-verdict{font-size:12px;margin-left:8px}
+.rv-verdict.ok{color:var(--fam1)}
+.rv-verdict.no{color:var(--fam4)}
+
+/* ---- 📈 复习进度 (FSRS): 概览数字 + 三张柱状图 ---- */
+.stats-detail{width:min(1040px,94vw);max-height:88vh;display:flex;flex-direction:column}
+.stats-body{overflow:auto;padding:12px 16px 18px}
+
+.stiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;margin-bottom:20px}
+.stile{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--panel2);
+  display:flex;flex-direction:column;gap:1px}
+.stile b{font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stile span{font-size:12px;color:var(--dim)}
+.stile em{font-style:normal;font-size:11px;color:var(--dim);opacity:.8}
+
+.sblock{margin-bottom:22px}
+.sblock-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.sblock-head b{font-size:13.5px}
+
+/* 柱子高度按全图最大值归一, 图高走 --ch(chartHTML 传进来) */
+.chart{display:flex;align-items:flex-end;gap:2px;padding:2px 0;
+  border-bottom:1px solid var(--line)}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;
+  gap:3px;cursor:default}
+.col-n{height:13px;font-size:10px;line-height:13px;text-align:center;color:var(--dim);
+  font-variant-numeric:tabular-nums;overflow:hidden}
+/* column-reverse: parts 数组的第一项落在最底下 */
+/* 轨道不上底色: 30 根柱子里大半天数是 0, 铺满灰底会糊成一大块 */
+.col-bars{height:var(--ch);display:flex;flex-direction:column-reverse;
+  border-radius:3px 3px 0 0;overflow:hidden}
+.col-bars i{display:block;width:100%;flex:none}
+.col-x{height:14px;font-size:10px;line-height:14px;text-align:center;color:var(--dim);
+  white-space:nowrap;overflow:hidden}
+.col:hover .col-bars{background:var(--panel2)}
+.col:hover .col-bars i{filter:brightness(1.15)}
+.col.on .col-x{color:var(--accent);font-weight:600}
+.col.on .col-bars{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+
+.slegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:11.5px;color:var(--dim)}
+.skey{display:inline-flex;align-items:center;gap:5px}
+.skey i{width:9px;height:9px;border-radius:3px;flex:none}
+.skey b{color:var(--fg);font-variant-numeric:tabular-nums}
+
+/* 到期预测 */
+.b-due,.skey i.b-due{background:var(--accent)}
+.b-over,.skey i.b-over{background:var(--hard)}          /* 逾期堆在"今天"那根的底下 */
+
+/* 评分: 1 忘了 -> 4 很熟, 和熟练度那套色反着用(1 是最差的) */
+.b-r1,.skey i.b-r1{background:var(--fam4)}
+.b-r2,.skey i.b-r2{background:var(--fam3)}
+.b-r3,.skey i.b-r3{background:var(--fam2)}
+.b-r4,.skey i.b-r4{background:var(--fam1)}
+
+/* 记忆强度: 越牢越绿, 8 档从 --hard 渐变到 --accent2 */
+.b-s0{background:var(--fam4)}
+.b-s1{background:color-mix(in srgb,var(--fam4) 65%,var(--fam3))}
+.b-s2{background:var(--fam3)}
+.b-s3{background:color-mix(in srgb,var(--fam3) 55%,var(--fam2))}
+.b-s4{background:var(--fam2)}
+.b-s5{background:color-mix(in srgb,var(--fam2) 55%,var(--fam1))}
+.b-s6{background:var(--fam1)}
+.b-s7{background:color-mix(in srgb,var(--fam1) 70%,#fff)}
+
+/* 掌握度时间轴: 段的颜色沿用看板那套 --fam0..4 / 坐标系那套 .s0-.s3(它们本来就带 background),
+   这里只补熟练度这几档和"未做"。未做用 --chip: 比未评还淡一档, 才看得出"还没进库" */
+.chart i.f0,.skey i.f0{background:var(--fam0)}
+.chart i.f1,.skey i.f1{background:var(--fam1)}
+.chart i.f1_5,.skey i.f1_5{background:var(--fam15)}
+.chart i.f2,.skey i.f2{background:var(--fam2)}
+.chart i.f2_5,.skey i.f2_5{background:var(--fam25)}
+.chart i.f3,.skey i.f3{background:var(--fam3)}
+.chart i.f3_5,.skey i.f3_5{background:var(--fam35)}
+.chart i.f4,.skey i.f4{background:var(--fam4)}
+.chart i.fnone,.skey i.fnone{background:var(--dim);opacity:.5}   /* 建了但没评 */
+.chart i.fgone{background:var(--chip)}                           /* 还没建文件夹 */
+/* 图上"未做"就该是留白, 但图例里一块白方块等于没有, 给它描个边 */
+.skey i.fgone{background:var(--chip);border:1px solid var(--line)}
+/* 按 L / 按 S 的切换, 顶到标题行最右边。.tab 基础样式是给页签条用的(上圆角), 这里改成小胶囊 */
+.tl-mode{margin-left:auto;display:inline-flex;gap:2px;flex:none}
+.tl-mode .tab{border-radius:6px;padding:3px 9px;font-size:11.5px;border:1px solid transparent}
+.tl-mode .tab:hover{color:var(--fg)}
+.tl-mode .tab.on{background:var(--chip);color:var(--fg);border-color:var(--line)}
+
+/* 复习完的空屏上那个「看看复习进度」 */
+.rv-stats{margin-top:14px}
+
+/* ============ 做题打卡: 复习重做 + 新题 + 攻坚 ============================ */
+/* 复习重做走绿(accent2, 该练的就是它), 新题走蓝(accent), 攻坚走橙 */
+.chart i.b-redo,.skey i.b-redo{background:var(--accent2)}
+.chart i.b-new,.skey i.b-new{background:var(--accent)}
+.chart i.b-warm,.skey i.b-warm{background:var(--line)}
+.chart i.b-attack,.skey i.b-attack{background:var(--fam35)}
+
+.td-done{margin-top:14px}
+.td-done-k{font:600 10.5px/1 var(--font-mono);letter-spacing:.09em;color:var(--dim)}
+.td-chips{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+/* 打卡记的是**当时**那一档, 所以边框按 kind 上色, 不跟着题目现在的熟练度走 */
+.td-chip.redo{border-color:color-mix(in srgb,var(--accent2) 45%,var(--line))}
+.td-chip.new{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+
+/* 配速那节现在有两张图, 各自一个小标题 */
+.pc-sub-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pc-sub-h b{font-size:13.5px;font-weight:600}
+.pc-sub-h .hint{font-size:11.5px;color:var(--dim)}
+
+/* 详情页右上角的打卡按钮 */
+.d-head-r{display:flex;align-items:center;gap:9px}
+.attempt-btn{background:var(--chip);color:var(--fg);border:1px solid var(--line);
+  border-radius:8px;padding:5px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.attempt-btn:hover{background:var(--panel2);filter:none}
+.attempt-btn.on{background:color-mix(in srgb,var(--accent2) 18%,transparent);
+  border-color:color-mix(in srgb,var(--accent2) 50%,var(--line));color:var(--accent2)}
+
+/* ---- 账本: 四档互斥的覆盖/掌握分解(「格子」是累计版, 这张是互斥版) ---- */
+/* 数字列一律 tabular-nums + 右对齐 —— 这张表存在的意义就是几个数竖着比, 对不齐就白做了 */
+.gr-led{border-collapse:collapse;margin:14px 0 0;font-variant-numeric:tabular-nums}
+.gr-led th,.gr-led td{padding:7px 14px;text-align:right;border-bottom:1px solid var(--line)}
+.gr-led thead th{font:11px/1.3 var(--font-mono);color:var(--dim);font-weight:400;
+  white-space:nowrap}
+.gr-led tbody th,.gr-led tfoot th{text-align:left;font-weight:500;white-space:nowrap}
+.gr-led td{font:500 14px/1 var(--font-mono)}
+.gr-led-n{color:var(--dim)}
+/* S2 是这张表的主角: 百分比贴在数字右边, 不另起一列 */
+.gr-led-s2{color:var(--fam2)}
+.gr-led-s2 small{margin-left:5px;font-size:11px;font-weight:400;color:var(--dim)}
+.gr-led-debt{color:var(--fam35)}
+.gr-led-prem{color:var(--dim)}
+/* 0 不印成 "0": 一堆零会把眼睛引到没信息的格子上 */
+.gr-led-0{color:var(--line);font-style:normal}
+.gr-led-sum th,.gr-led-sum td{border-bottom:0;border-top:1px solid var(--line);
+  padding-top:9px;font-weight:650}
+.gr-led-warn{color:var(--fam4);font-weight:600}
+
+.ms-axis{position:relative;height:62px;margin:4px 0 14px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.ms-ph{position:absolute;top:0;height:30px;border-right:1px solid var(--line);
+  background:var(--panel2);display:flex;align-items:center;padding:0 8px;min-width:0}
+.ms-ph span{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-ph.past{opacity:.55}
+.ms-ph.active{background:color-mix(in srgb,var(--medium) 16%,var(--panel))}
+.ms-ph.active span{color:var(--fg);font-weight:600}
+.ms-tick{position:absolute;top:30px;bottom:0;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:6px}
+.ms-tick i{width:10px;height:10px;transform:rotate(45deg);background:var(--dim);border-radius:2px}
+.ms-tick.met i{background:var(--accent2)}
+.ms-tick.missed i{background:var(--hard)}
+.ms-tick.cur i{background:var(--medium);box-shadow:0 0 0 3px color-mix(in srgb,var(--medium) 30%,transparent)}
+.ms-tick span{font:10.5px/1 var(--font-mono);color:var(--dim)}
+.ms-tick.cur span{color:var(--fg);font-weight:600}
+.ms-today{position:absolute;top:30px;bottom:0;border-left:2px solid var(--accent);pointer-events:none}
+.ms-today span{position:absolute;top:5px;left:4px;font:600 10.5px/1 var(--font-mono);color:var(--accent);white-space:nowrap}
+/* 里程碑卡: 一行 —— 日期 · 进度条 · n/N · 剩几天。焦点/口径在 title 里 */
+.gr-ms-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.gr-ms{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;
+  padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.gr-ms.met{border-color:color-mix(in srgb,var(--accent2) 55%,var(--line))}
+.gr-ms.missed{border-color:var(--hard)}
+.gr-ms.cur{border-color:var(--medium);box-shadow:0 0 0 1px var(--medium) inset}
+.gr-ms small{font:11px/1 var(--font-mono);color:var(--dim);white-space:nowrap}
+.gr-ms.missed small{color:var(--hard)}
+.gr-ms.met small{color:var(--accent2)}
+/* 进度图上的里程碑点 */
+.pc-ms{fill:var(--panel);stroke:var(--dim);stroke-width:2}
+.pc-ms.open{stroke:var(--medium)}
+.pc-ms.met{stroke:var(--accent2);fill:var(--accent2)}
+.pc-ms.missed{stroke:var(--hard)}
+.pc-mslbl{fill:var(--dim);font:10px var(--font-mono)}
+
+.gr-ms-d{font:600 13.5px/1 var(--font-mono);display:flex;flex-direction:column;gap:3px}
+.gr-ms-d em{font:400 10.5px/1 var(--font-sans);font-style:normal;color:var(--dim);white-space:nowrap}
+.gr-ms-n{font:12px/1 var(--font-mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.gr-ms-n b{color:var(--fg)}
+
+/* ---- 攻坚 · mock ---- */
+.dr-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+@media (max-width:900px){.dr-grid{grid-template-columns:1fr}}
+.dr-col{min-width:0}
+.dr-w{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:4px 12px;align-items:center;
+  padding:8px 0;border-bottom:1px solid var(--line)}
+.dr-w .gr-chip{grid-row:span 3}
+.dr-why{font-size:12px;color:var(--fam35)}
+.dr-wbtns{margin-left:auto;display:flex;gap:6px}
+.dr-wb{background:transparent;color:var(--dim);border:1px solid var(--line);padding:2px 9px;font-size:12px}
+.dr-wb:hover{color:var(--accent)}
+.dr-skip{margin-left:10px;background:transparent;color:var(--dim);border:1px solid var(--line);
+  padding:0 7px;font-size:11px;border-radius:6px;cursor:pointer}
+.dr-skip:hover{color:var(--accent)}
+.dr-pit{font-size:12.5px}
+.dr-pit b{font-size:11px;color:var(--dim);margin-right:6px}
+.dr-pit.none,.dr-cl.none{color:var(--dim);font-size:11.5px}
+.dr-cl{font-size:11.5px;font-family:ui-monospace,Menlo,monospace}
+.dr-mock-cur{padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:12px}
+.dr-mock-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.dr-timer{font-family:ui-monospace,Menlo,monospace;font-size:15px;color:var(--accent)}
+.dr-timer.over{color:var(--hard)}
+.dr-drop{margin-left:auto;background:transparent;color:var(--dim);border:1px solid var(--line);padding:3px 9px;font-size:12px}
+.dr-mp{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:6px 0;border-top:1px solid var(--line)}
+.dr-mp a{color:var(--fg);text-decoration:none}
+.dr-mp a:hover{color:var(--accent)}
+.dr-yns{margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap}
+.dr-yn{background:var(--chip);color:var(--dim);padding:2px 9px;margin-left:3px;border:1px solid var(--line)}
+.dr-yn.on.y{background:var(--accent2);color:#fff;border-color:transparent}
+.dr-yn.on.n{background:var(--hard);color:#fff;border-color:transparent}
+.dr-draw{font-size:14px;padding:9px 16px}
+.dr-hist{border-collapse:collapse;font-size:12.5px;width:100%}
+.dr-hist th,.dr-hist td{text-align:left;padding:4px 10px 4px 0;border-bottom:1px solid var(--line)}
+.dr-hist th{color:var(--dim);font-weight:500}
+.dr-hist small{color:var(--dim)}
+
+/* ---- 详情: 这一遍的结果 + 坑 ---- */
+.d-result{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;
+  border-bottom:1px solid var(--line);background:var(--panel2)}
+.d-result.hidden{display:none}
+.d-result-k{font-size:12px;color:var(--dim)}
+.d-res{background:var(--chip);color:var(--fg);border:1px solid var(--line);padding:4px 10px}
+.d-res.on[data-res="clean"]{background:var(--accent2);color:#fff}
+.d-res.on[data-res="bug"]{background:var(--medium);color:#fff}
+.d-res.on[data-res="wrong-idea"]{background:var(--hard);color:#fff}
+.d-res.d-attack.on{background:var(--fam35);color:#fff}
+#d-res-pit{flex:1;min-width:180px;background:var(--bg);color:var(--fg);border:1px solid var(--line);
+  border-radius:6px;padding:5px 8px;font-size:12.5px}
+.pit-field input,#e-cluster{background:var(--bg);color:var(--fg);border:1px solid var(--line);
+  border-radius:6px;padding:4px 7px;font-size:12.5px}
+.pit-field input{width:260px}
+#e-cluster{width:130px}
+.rv-pit{margin-top:10px;padding:8px 10px;border-left:3px solid var(--fam35);background:var(--panel2);
+  border-radius:4px;font-size:13px}
+.rv-pit b{font-size:11px;color:var(--fam35);margin-right:8px}
+
+/* ---- 精简: 折叠区 ---- */
+/* 首屏以下的四个折叠区(题目 / 攻坚 · Mock / 专题 / 覆盖): 一行一个, 像 VitePress 侧栏的分组标题 */
+.gr-more{margin:0;border-top:1px solid var(--line)}
+.gr-more:last-child{border-bottom:1px solid var(--line)}
+.gr-more>summary{cursor:pointer;list-style:none;padding:14px 2px;font-size:15px;font-weight:600;
+  display:flex;align-items:center;gap:8px}
+.gr-more>summary::-webkit-details-marker,.gr-lowbox>summary::-webkit-details-marker{display:none}
+.gr-more>summary::before,.gr-lowbox>summary::before{content:"›";display:inline-block;width:1em;color:var(--dim);
+  font-size:18px;line-height:1;transition:transform .2s}
+.gr-more[open]>summary::before,.gr-lowbox[open]>summary::before{transform:rotate(90deg)}
+.gr-more>summary:hover{color:var(--accent)}
+.gr-more[open]>summary{margin-bottom:8px}
+.gr-more[open]{padding-bottom:24px}
+.gr-lowbox{margin:24px 0 0}
+.gr-lowbox>summary{cursor:pointer;list-style:none;color:var(--dim);font-size:13px;display:flex;align-items:center;gap:6px}
+.gr-lowbox[open]>summary{margin-bottom:12px}
+
+/* ---- 专题 ---- */
+.tp{border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:10px 14px;margin-bottom:10px}
+.tp>summary{cursor:pointer;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;list-style:none}
+.tp>summary::before{content:"▸";color:var(--dim)}
+.tp[open]>summary::before{content:"▾"}
+.tp-c{font-size:12px;font-family:ui-monospace,Menlo,monospace;color:var(--accent)}
+.tp-sec{margin-top:12px}
+.tp-sec-h{font-size:12px;color:var(--dim);margin-bottom:6px}
+.tp-sec-note{font-size:12.5px;line-height:1.6;color:var(--fg);margin:0 0 8px;white-space:pre-line}
+.gr-chip.tp-key{border:1.5px solid var(--accent)}
+.gr-chip.tp-key .gr-nm,.gr-chip.tp-key .gr-id{font-weight:700;color:var(--fg)}
+
+/* ---- 首屏 KPI: 今天做题 / 本周做题 / 连续 / 今日复习 ---- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 36px}
+.kpi{display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px 18px;min-height:104px;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.kpi-k{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.kpi-v{font:650 30px/1.05 var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.kpi-v small{font-size:13px;font-weight:400;color:var(--dim);letter-spacing:0}
+.kpi-s{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:auto}
+.kpi.met .kpi-v{color:var(--accent2)}
+.kpi.met{border-color:color-mix(in srgb,var(--accent2) 35%,var(--line))}
+/* 今日复习那格是个按钮: 还有卡要刷时用品牌色描边, 点了直接开复习 */
+.kpi[data-review]{cursor:pointer}
+.kpi.go{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(180deg,var(--brand-soft),var(--panel) 75%)}
+.kpi.go .kpi-v{color:var(--accent)}
+.kpi[data-review]:hover{border-color:var(--accent);box-shadow:var(--shadow-2);transform:translateY(-1px)}
+.kpi[data-review]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 本周那格: 合计 + 周一到周日七根小柱 */
+.kpi-wk-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto}
+.wk-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:44px;flex:1;max-width:150px}
+.wk-b{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;font-style:normal;height:100%}
+.wk-b u{display:block;width:100%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.75;min-height:2px;
+  box-shadow:inset 0 0 0 100px transparent}
+.wk-b u[style*="height:0%"]{background:var(--chip);opacity:1;height:2px!important}
+.wk-b.now u{opacity:1}
+.wk-b.fut u{background:transparent!important;border-bottom:1px dashed var(--line)}
+.wk-b em{font:10px/1 var(--font-sans);font-style:normal;color:var(--dim)}
+.wk-b.now em{color:var(--accent);font-weight:600}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- 首页的卡片壳 ---- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;min-width:0}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-h b{font-size:13px;font-weight:600}
+.card-h .hint{font-size:11.5px;font-variant-numeric:tabular-nums}
+
+/* ---- 每日: 热力图 + 做题柱 ---- */
+.dl-row{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:stretch}
+@media (max-width:900px){.dl-row{grid-template-columns:1fr}}
+.hm{display:grid;grid-template-columns:auto auto;gap:4px 6px;justify-content:start}
+.hm-months,.hm-grid{display:grid;grid-template-columns:repeat(var(--w),13px);gap:3px}
+.hm-months span{font-size:10px;color:var(--dim);white-space:nowrap;line-height:1.2;height:13px}
+.hm-days{display:grid;grid-template-rows:repeat(7,13px);gap:3px;font-size:9.5px;color:var(--dim);line-height:13px}
+.hm-grid{grid-template-rows:repeat(7,13px);grid-auto-flow:column}
+.hm-c{display:block;width:13px;height:13px;border-radius:3px;background:var(--chip)}
+.hm-c.fut{background:transparent}
+.hm-c.l1{background:color-mix(in srgb,var(--accent2) 28%,var(--chip))}
+.hm-c.l2{background:color-mix(in srgb,var(--accent2) 52%,var(--chip))}
+.hm-c.l3{background:color-mix(in srgb,var(--accent2) 76%,var(--chip))}
+.hm-c.l4{background:var(--accent2)}
+.hm-c.now{outline:1.5px solid var(--fg);outline-offset:-1.5px}
+.hm-grid .hm-c:hover{outline:1.5px solid var(--accent);outline-offset:-1.5px}
+.hm-key{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:10px;font-size:10.5px;color:var(--dim)}
+.hm-key .hm-c{width:10px;height:10px;border-radius:2px}
+
+.db{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;height:118px;align-items:end}
+.db-c{display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0;border-radius:4px}
+.db-c:hover{background:var(--soft)}
+.db-bar{flex:1;display:flex;flex-direction:column-reverse;justify-content:flex-start;gap:1px;
+  border-bottom:1px solid var(--line)}
+.db-bar u{display:block;width:100%;border-radius:2px}
+.db-bar u.b-new{background:var(--accent)}
+.db-bar u.b-redo{background:var(--accent2)}
+.db-bar u.b-attack{background:var(--fam35)}
+.db-bar u.b-warm{background:color-mix(in srgb,var(--dim) 45%,var(--chip))}
+.db-c.now .db-bar{border-bottom:2px solid var(--fg)}
+.db-c em{font:10px/1 var(--font-mono);font-style:normal;color:var(--dim);text-align:center;height:16px;padding-top:5px;
+  white-space:nowrap;overflow:visible}
+.db-c.now em{color:var(--fg);font-weight:600}
+.db-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:11px;color:var(--dim)}
+.skey i.b-warm{background:color-mix(in srgb,var(--dim) 45%,var(--chip))}
+
+/* ---- 专题熟练度 ---- */
+.fm-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fm-card{padding:8px 10px 12px}
+.fm-list{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+@media (max-width:900px){.fm-list{grid-template-columns:1fr}}
+.fm-row{display:grid;grid-template-columns:minmax(9em,13em) 1fr 3.6em 2.8em;align-items:center;gap:12px;
+  background:transparent;color:var(--fg);border:0;border-radius:8px;padding:7px 8px;text-align:left;font-size:13px;font-weight:400}
+.fm-row:hover{background:var(--soft-hover);filter:none}
+.fm-row.low{opacity:.6}
+.fm-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-bar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:var(--chip)}
+.fm-mini{width:84px;height:6px;border-radius:3px;gap:1px}
+.fm-s{display:block;height:100%;min-width:3px}
+.fm-s.l0,.skey i.l0{background:var(--fam0)}
+.fm-s.l1,.skey i.l1{background:var(--fam1)}
+.fm-s.l2,.skey i.l2{background:var(--fam2)}
+.fm-s.l3,.skey i.l3{background:var(--fam3)}
+.fm-s.l4,.skey i.l4{background:var(--fam4)}
+.fm-s.idea,.skey i.idea{background:var(--idea)}
+.fm-s.nr,.skey i.nr{background:color-mix(in srgb,var(--dim) 40%,var(--chip))}
+.fm-s.gone,.skey i.gone{background:repeating-linear-gradient(135deg,var(--chip) 0 3px,var(--panel2) 3px 6px)}
+.skey i.gone{border:1px solid var(--line)}
+.fm-n{font:12px/1 var(--font-mono);color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+.fm-n b{color:var(--fg);font-weight:600}
+.fm-p{font:600 12px/1 var(--font-mono);text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.fm-key{padding:6px 8px 0;border-top:1px solid var(--line);margin-top:8px}
+
+/* 从专题行跳过来的那一组, 闪一下告诉你落在哪 */
+@keyframes flash-hl{0%{background:var(--brand-soft)}100%{background:transparent}}
+.gr-grp.flash-hl{animation:flash-hl 1.6s ease-out;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.gr-grp.flash-hl{animation:none}}
+
+/* ---- 窄屏 ---- */
+@media (max-width:720px){
+  header{padding:10px 16px}
+
+  main{padding:20px 16px 56px}
+  .sub{display:none}
+}
+
+/* 题卡方块: 按熟练度档上色, 盖掉原来按深度(s0–s3)的蓝色深浅 */
+.gr-st.fm-l0{background:var(--fam0);color:#fff}
+.gr-st.fm-l1{background:var(--fam1);color:#fff}
+.gr-st.fm-l2{background:var(--fam2);color:#fff}
+.gr-st.fm-l3{background:color-mix(in srgb,var(--fam3) 85%,var(--panel2));color:#fff}
+.gr-st.fm-l4{background:color-mix(in srgb,var(--fam4) 80%,var(--panel2));color:#fff}
+/* idea only: 虚线框 = 有思路没做, 不和实心的 L 档混 */
+.gr-st.fm-idea{width:34px;background:color-mix(in srgb,var(--idea) 16%,var(--panel));color:var(--idea);
+  border:1px dashed var(--idea)}
+.gr-st.fm-nr{background:var(--chip);color:var(--dim)}
+.gr-grp{scroll-margin-top:calc(var(--nav-h) + 16px)}
+.sub:empty{display:none}
+
+/* ===== LeetGPU 专属 ===== */
+/* 实现等级 torch / triton / cuda: 灰 = 路线要求但还没写, 亮 = 写过 */
+.impls{display:inline-flex;gap:3px;margin-left:auto;flex:none}
+.impl{font:600 10px/1 var(--font-mono);font-style:normal;padding:2px 5px;border-radius:4px;
+  color:var(--dim);background:transparent;border:1px dashed color-mix(in srgb,var(--dim) 55%,transparent)}
+.impl.on{color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);
+  background:color-mix(in srgb,var(--accent2) 10%,transparent)}
+.gr-chip .impls+.dot{margin-left:0}
+.impl-row{display:flex;gap:4px;align-items:center;min-height:26px}
+.impl-row .impl{font-size:11px;padding:3px 7px}
+/* 选做题: 虚线框, 淡一点 */
+.gr-chip.opt{border-style:dashed;opacity:.8}
+.gr-chip.opt:hover{opacity:1}
+/* 路线阶段的分隔标题 */
+.gr-stage{margin:30px 0 -6px;font:600 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--violet);display:flex;align-items:center;gap:10px}
+.gr-stage::after{content:"";flex:1;height:1px;background:var(--line)}
+.gr-impl-c{font:12px/1 var(--font-mono);color:var(--dim)}
+.gr-impl-c b{color:var(--accent2)}
+.fm-impl{color:var(--accent2)}
+/* 解法 tab 上的语言徽标; stub = 还只是 starter */
+.tab-lang{margin-left:6px;font:600 9px/1 var(--font-mono);padding:2px 4px;border-radius:3px;
+  vertical-align:1px;background:var(--chip);color:var(--dim)}
+.tab-lang.torch{color:#ee4c2c;background:color-mix(in srgb,#ee4c2c 12%,transparent)}
+.tab-lang.triton{color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent)}
+.tab-lang.cuda{color:#76b900;background:color-mix(in srgb,#76b900 14%,transparent)}
+.tab-lang.stub{opacity:.5;text-decoration:line-through}
+#d-doc{font-family:var(--font-mono)}
+.review-detail .detail-head .d-title+.hint{margin-left:8px}

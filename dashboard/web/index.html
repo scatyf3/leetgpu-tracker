@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeetGPU 看板</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="color-scheme" content="light dark">
+  <!-- 主题: 先于样式落定, 免得深色模式下先闪一屏白。手动选过就用选过的, 否则跟系统(见 src/theme.ts) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('lgpu-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <header>
+    <h1><span class="brand">LeetGPU</span> 看板 <span class="sub" id="sub"></span></h1>
+    <div class="actions">
+      <span id="count" class="count"></span>
+      <div class="todo-wrap pause-wrap">
+        <button id="open-paused" class="ghost" title="暂停复习中的题: 恢复 / 再加">⏸ 暂停<span id="paused-n" class="todo-n hidden"></span></button>
+        <div id="paused-pop" class="todo-pop hidden">
+          <div class="todo-head">
+            <span class="mono">暂停复习中</span>
+            <span id="paused-msg" class="msg"></span>
+          </div>
+          <input id="paused-in" placeholder="题号,Enter 暂停这道" spellcheck="false">
+          <div id="paused-list" class="todo-list"></div>
+        </div>
+      </div>
+      <button id="open-review" class="ghost">🧠 复习<span id="review-n" class="todo-n hidden"></span></button>
+      <button id="open-stats" class="ghost" title="复习进度: 到期预测 / 记忆强度 / 历史">📈 进度</button>
+      <button id="sync" title="从各题文件夹的 meta.json 重建索引(手改了文件之后点)">↻ Sync</button>
+      <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-label="切换深色模式" title="切换深色 / 浅色">
+        <span class="theme-knob"><i class="sun">☀</i><i class="moon">☾</i></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="grid-view"></div>
+  </main>
+
+  <!-- detail overlay -->
+  <div id="overlay" class="overlay hidden">
+    <div class="detail">
+      <div class="detail-head">
+        <div>
+          <span id="d-id" class="pill"></span>
+          <span id="d-title" class="d-title"></span>
+          <a id="d-src" class="d-src" target="_blank" rel="noopener" title="在 LeetGPU 上打开(提交 / 看性能)">LeetGPU ↗</a>
+          <span id="d-doc" class="d-src hidden"></span>
+        </div>
+        <div class="d-head-r">
+          <span id="attempt-msg" class="msg"></span>
+          <button id="d-attempt" class="attempt-btn"></button>
+          <button id="d-solve" class="attempt-btn" title="全屏解题: 左边题面, 右边写代码 + ▶ 运行 (Esc 退出)">⛶ 解题</button>
+          <button id="close" class="icon-btn">✕</button>
+        </div>
+      </div>
+
+      <div class="tags-editor">
+        <div class="tf"><span class="tf-label">模式</span>
+          <div class="chipfield" data-field="patterns"></div></div>
+        <div class="tf"><span class="tf-label">技巧 trick</span>
+          <div class="chipfield" data-field="techniques"></div></div>
+        <div class="tf" title="由题目文件夹里写过的解法文件认出来: *.cu = cuda, import triton = triton, 其余 .py = torch">
+          <span class="tf-label">实现</span>
+          <div id="d-impls" class="impl-row"></div></div>
+        <label class="tf sel">难度
+          <select id="e-difficulty">
+            <option value="">-</option><option>easy</option><option>medium</option><option>hard</option>
+          </select>
+        </label>
+        <label class="tf sel">状态
+          <select id="e-status">
+            <option>solved</option><option>review</option><option>todo</option>
+          </select>
+        </label>
+        <label class="tf sel paused-toggle">暂停复习
+          <input type="checkbox" id="e-paused">
+        </label>
+        <label class="tf sel">熟练度
+          <select id="e-familiarity">
+            <option value="">— 未评</option>
+            <option value="idea">idea only · 有思路没做</option>
+            <option value="0">L0 讲得清</option>
+            <option value="1">L1 已经熟悉</option>
+            <option value="1.5">L1.5 写得对 · 但不够快</option>
+            <option value="2">L2 思路会 · 细节易写错</option>
+            <option value="2.5">L2.5 默写得出 · 道理不熟</option>
+            <option value="3">L3 思路大概知道 · 不熟</option>
+            <option value="3.5">L3.5 方向对 · 但只是直觉</option>
+            <option value="4">L4 思路都不知道</option>
+          </select>
+        </label>
+        <label class="tf sel pit-field" title="这题真栽过的实现细节, 一两行。复习揭晓时和思路一起翻出来">坑
+          <input type="text" id="e-pit" placeholder="例: output 要原地写, 不能 return" spellcheck="false">
+        </label>
+        <span id="meta-msg" class="msg"></span>
+      </div>
+
+      <div class="split">
+        <!-- 解题模式才显示: 左题右 code, 笔记那栏藏起来 -->
+        <section class="pane solve-desc-pane">
+          <div id="solve-desc" class="lc-desc"></div>
+        </section>
+        <section class="pane code-pane">
+          <div class="sol-head">
+            <div id="sol-tabs" class="tabs"></div>
+            <div class="sol-tools">
+              <span id="sol-mode" class="hint"></span>
+              <button id="sol-save" class="hidden">保存 (Ctrl+S)</button>
+              <button id="sol-run" class="hidden" title="存盘后跑这个文件的 __main__ 自测 (Ctrl+Enter)">▶ 运行</button>
+              <span id="sol-msg" class="msg"></span>
+            </div>
+          </div>
+          <!-- 编辑态也要高亮: 透明文字的 textarea 叠在高亮好的 <pre> 上面, 滚动同步(见 app.js syncHl) -->
+          <div id="sol-edit-wrap" class="hidden">
+            <pre id="sol-hl" aria-hidden="true"><code></code></pre>
+            <textarea id="sol-edit" spellcheck="false"
+              placeholder="写解法… Ctrl+S 保存，Esc / 点开返回高亮视图"></textarea>
+          </div>
+          <pre id="sol-code"><code></code></pre>
+          <div id="sol-desc" class="lc-desc hidden"></div>
+          <div id="sol-out" class="hidden">
+            <div class="sol-out-head">
+              <span id="sol-out-status"></span>
+              <button id="sol-out-close" title="收起">✕</button>
+            </div>
+            <pre id="sol-out-text"></pre>
+          </div>
+        </section>
+        <section class="pane note-pane">
+          <div class="note-head">
+            <span id="note-file" class="mono"></span>
+            <div>
+              <span id="note-mode" class="hint"></span>
+              <button id="save-note" class="hidden">保存 (Ctrl+S)</button>
+              <span id="note-msg" class="msg"></span>
+            </div>
+          </div>
+          <textarea id="note-edit" class="hidden" spellcheck="false" placeholder="源码编辑中… Ctrl+S 保存，Esc / 点开返回渲染"></textarea>
+          <div id="note-preview" class="note-preview" title="双击进入源码编辑"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- FSRS 复习面板: components/ReviewPanel.vue 挂在这里 -->
+  <div id="review-app"></div>
+
+  <!-- 📈 复习进度: 全部由 /api/problems 的 fsrs 列 + /api/reviews 现算, 没有第二份状态 -->
+  <div id="stats-overlay" class="overlay hidden">
+    <div class="detail stats-detail">
+      <div class="detail-head">
+        <div>
+          <span class="pill">进度</span>
+          <span class="d-title">FSRS 复习</span>
+        </div>
+        <button id="stats-close" class="icon-btn">✕</button>
+      </div>
+      <div id="stats-body" class="stats-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

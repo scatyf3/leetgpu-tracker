@@ -1,0 +1,8 @@
+{
+  "difficulty": "medium",
+  "status": "solved",
+  "patterns": [],
+  "techniques": [],
+  "doc": "docs/leetgpu/fused-qkv-projection-with-rope-and-kv-cache-update.md",
+  "familiarity": 2.5
+}
