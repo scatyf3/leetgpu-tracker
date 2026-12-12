@@ -35,3 +35,5 @@
 {"ts": 1796426349, "date": "2026-12-04", "id": 87, "field": "familiarity", "from": null, "to": 2.5}
 {"ts": 1796426349, "date": "2026-12-04", "id": 115, "field": "familiarity", "from": null, "to": 2.5}
 {"ts": 1796426349, "date": "2026-12-04", "id": 120, "field": "familiarity", "from": null, "to": 3}
+{"ts": 1797028399, "date": "2026-12-11", "id": 5, "field": "familiarity", "from": null, "to": 2}
+{"ts": 1797028400, "date": "2026-12-11", "id": 5, "field": "status", "from": "todo", "to": "solved"}
