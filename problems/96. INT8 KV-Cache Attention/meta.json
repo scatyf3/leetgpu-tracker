@@ -1,6 +1,8 @@
 {
   "difficulty": "medium",
-  "status": "todo",
+  "status": "solved",
   "patterns": [],
-  "techniques": []
+  "techniques": [],
+  "pit": "scale 放在 softmax 里, 除以 √head_dim(不是 num_heads); 题面例子单头且 score 全相等, 测不出缩放写错",
+  "familiarity": 3
 }

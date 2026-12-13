@@ -16,8 +16,6 @@
 {"ts": 1792012902, "date": "2026-10-14", "id": 54, "kind": "new", "fam": null, "born": "2026-10-14", "seen": false, "src": "git"}
 {"ts": 1793147044, "date": "2026-10-27", "id": 120, "kind": "new", "fam": null, "born": "2026-10-27", "seen": false, "src": "git"}
 {"ts": 1793147044, "date": "2026-10-27", "id": 56, "kind": "new", "fam": null, "born": "2026-10-27", "seen": false, "src": "git"}
-<<<<<<< HEAD
 {"ts": 1796749692, "date": "2026-12-08", "id": 1, "kind": "warm", "fam": 1, "born": "2026-10-03", "seen": true}
-=======
 {"ts": 1797028400, "date": "2026-12-11", "id": 5, "kind": "warm", "fam": 2, "born": null, "seen": false}
->>>>>>> 00674c845df89f8b332d371adab9ed524bb7b426
+{"ts": 1797197761, "date": "2026-12-13", "id": 96, "kind": "new", "fam": null, "born": null, "seen": false}
