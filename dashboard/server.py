@@ -362,10 +362,13 @@ _PY_LOCK = threading.Lock()
 
 def _find_torch_python():
     home = Path.home()
-    cands = [os.environ.get("LGPU_PYTHON"), sys.executable, shutil.which("python3"), shutil.which("python"),
+    # 打包成 exe 时 sys.executable 是 LeetGPU.exe 自己, 拿它跑 `-c import torch` 会再起一个看板
+    own = None if getattr(sys, "frozen", False) else sys.executable
+    cands = [os.environ.get("LGPU_PYTHON"), own, shutil.which("python3"), shutil.which("python"),
              "/opt/anaconda3/bin/python", "/opt/miniconda3/bin/python",
              str(home / "anaconda3/bin/python"), str(home / "miniconda3/bin/python"),
-             str(home / "miniforge3/bin/python")]
+             str(home / "miniforge3/bin/python"),
+             *(str(home / d / "python.exe") for d in ("anaconda3", "miniconda3", "miniforge3"))]
     seen = set()
     for exe in cands:
         if not exe or exe in seen or not Path(exe).exists():

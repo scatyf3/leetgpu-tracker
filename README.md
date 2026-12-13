@@ -12,6 +12,8 @@ python3 dashboard/server.py               # http://localhost:8766
 
 后端只用 Python 标准库(≥ 3.9)；▶ 运行另需一个装了 torch 的解释器。
 
+**Windows 双击启动**：`npm run build:exe`（要 `pip install pyinstaller`）在仓库根目录生成 `LeetGPU.exe`，双击 = 起 server + 开浏览器，关黑窗口 = 停。exe 只是壳，`dashboard/*.py` 运行时从仓库读，改后端不用重打包；exe 要放在仓库里（或设 `LGPU_ROOT`）。已经在跑时再双击只会开浏览器。`npm run shortcut` 建桌面 + 开始菜单快捷方式（`npm run shortcut -- -Remove` 删掉；仓库挪位置后重跑）。图标是 `dashboard/leetgpu.ico`，由 `python dashboard/make_icon.py` 照 favicon 画出来。
+
 开发前端时另开 `npm run dev`（Vite 5174，`/api` 代理给 8766）。`npm test` 跑 vitest，`npm run typecheck` 跑 vue-tsc。
 
 | 环境变量 | 默认 | 作用 |

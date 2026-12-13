@@ -38,3 +38,4 @@ def solve(a: torch.Tensor, b: torch.Tensor, c: torch.Tensor, N: int):
 
 - **漏了 mask**：N 不是 `BLOCK_SIZE` 的整数倍时，最后一个 program 会读写越界。
 - 其余见 [通用语法坑](./#通用语法坑)。
+- `c+offset` 而不是`c,offset`

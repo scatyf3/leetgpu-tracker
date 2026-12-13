@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:exe": "npm run build && pyinstaller --onefile --console --clean --name LeetGPU --distpath . --workpath build/pyinstaller --specpath build --icon ../dashboard/leetgpu.ico --add-data ../dashboard/web/dist:web_dist dashboard/launcher.py",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File dashboard/shortcut.ps1"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.1.1",

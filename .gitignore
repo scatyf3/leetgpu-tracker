@@ -12,3 +12,7 @@ node_modules/
 # LeetGPU 的题面原文 / 官方 starter: 不进仓库, clone 后 `python3 dashboard/scaffold.py --refetch` 抓回来
 problems/*/problem.html
 problems/*/starters.json
+
+# npm run build:exe 的产物
+/LeetGPU.exe
+build/
